@@ -152,7 +152,7 @@ final class SetupWizard implements RequestHandlerInterface
         $data['memory_limit'] = $this->php_service->memoryLimit();
 
         // Only show database errors after the user has chosen a driver.
-        $data['errors']   = $this->server_check_service->serverErrors((int) $step >= 4 ? $data['dbtype'] : '');
+        $data['errors']   = $this->server_check_service->serverErrors((int) $step >= 4 ? $data['dbtype'] : '', check_data_folders: false);
         $data['warnings'] = $this->server_check_service->serverWarnings();
 
         if (!$this->checkFolderIsWritable(Webtrees::DATA_DIR)) {

@@ -19,18 +19,24 @@ declare(strict_types=1);
 
 namespace Fisharebest\Webtrees\Services;
 
+use ErrorException;
+use Fisharebest\Collection\Collection;
 use Fisharebest\Database\Driver;
 use Fisharebest\Webtrees\DB;
 use Fisharebest\Webtrees\I18N;
-use Fisharebest\Collection\Collection;
+use Fisharebest\Webtrees\Site;
+use Fisharebest\Webtrees\Webtrees;
 use SQLite3;
 
 use function array_map;
+use function array_unique;
 use function class_exists;
 use function date;
 use function e;
 use function explode;
 use function in_array;
+use function is_dir;
+use function is_writable;
 use function str_ends_with;
 use function str_starts_with;
 use function strtolower;
@@ -68,7 +74,7 @@ class ServerCheckService
      *
      * @return Collection<string>
      */
-    public function serverErrors(string $driver = ''): Collection
+    public function serverErrors(string $driver = '', bool $check_data_folders = true): Collection
     {
         $errors = new Collection([
             $this->databaseDriverErrors($driver),
@@ -79,6 +85,12 @@ class ServerCheckService
             $this->checkPhpExtension('xml'),
             $this->checkPhpFunction('parse_ini_file'),
         ]);
+
+        if ($check_data_folders) {
+            foreach (array_unique([Webtrees::DATA_DIR, Site::getPreference('INDEX_DIRECTORY')]) as $folder) {
+                $errors->push($this->checkDataFolder($folder));
+            }
+        }
 
         return $errors
             ->flatten()
@@ -107,6 +119,23 @@ class ServerCheckService
         return $warnings
             ->flatten()
             ->filter(static fn (string $warning): bool => $warning !== '');
+    }
+
+    private function checkDataFolder(string $folder): string
+    {
+        try {
+            if (!is_dir($folder)) {
+                return I18N::translate('The folder “%s” does not exist.', e($folder));
+            }
+
+            if (is_writable($folder)) {
+                return '';
+            }
+        } catch (ErrorException) {
+            // open_basedir can prevent PHP from inspecting the folder.
+        }
+
+        return I18N::translate('Cannot write to the folder “%s”.', e($folder));
     }
 
     private function checkPhpExtension(string $extension): string

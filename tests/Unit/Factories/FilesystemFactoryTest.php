@@ -19,15 +19,21 @@ declare(strict_types=1);
 
 namespace Fisharebest\Webtrees\Tests\Unit\Factories;
 
+use Fisharebest\Webtrees\Factories\FilesystemFactory;
+use Fisharebest\Webtrees\Site;
 use Fisharebest\Webtrees\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Fisharebest\Webtrees\Factories\FilesystemFactory;
 
 #[CoversClass(FilesystemFactory::class)]
 class FilesystemFactoryTest extends TestCase
 {
-    public function testClass(): void
+    public function testListingAnUnavailableDataFolder(): void
     {
-        self::assertTrue(class_exists(FilesystemFactory::class));
+        // A regular file cannot contain a directory, even when running as root.
+        Site::$preferences['INDEX_DIRECTORY'] = __FILE__ . '/data/';
+
+        $filesystem = (new FilesystemFactory())->data();
+
+        self::assertSame([], $filesystem->listContents('')->toArray());
     }
 }

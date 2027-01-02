@@ -19,15 +19,30 @@ declare(strict_types=1);
 
 namespace Fisharebest\Webtrees\Tests\Unit\Services;
 
+use Fisharebest\Webtrees\Services\PhpService;
+use Fisharebest\Webtrees\Services\ServerCheckService;
+use Fisharebest\Webtrees\Site;
 use Fisharebest\Webtrees\Tests\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
-use Fisharebest\Webtrees\Services\ServerCheckService;
+
+use function sys_get_temp_dir;
 
 #[CoversClass(ServerCheckService::class)]
 class ServerCheckServiceTest extends TestCase
 {
-    public function testClass(): void
+    public function testMissingDataFolder(): void
     {
-        self::assertTrue(class_exists(ServerCheckService::class));
+        Site::$preferences['INDEX_DIRECTORY'] = __FILE__ . '/missing&folder/';
+        $service = new ServerCheckService(new PhpService());
+
+        self::assertContains('The folder “' . __FILE__ . '/missing&amp;folder/” does not exist.', $service->serverErrors());
+    }
+
+    public function testWritableDataFolder(): void
+    {
+        Site::$preferences['INDEX_DIRECTORY'] = sys_get_temp_dir();
+        $service = new ServerCheckService(new PhpService());
+
+        self::assertSame([...$service->serverErrors(check_data_folders: false)], [...$service->serverErrors()]);
     }
 }

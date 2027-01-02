@@ -42,7 +42,7 @@ class FilesystemFactory implements FilesystemFactoryInterface
      */
     public function data(string $path_prefix = ''): FilesystemOperator
     {
-        $adapter = new LocalFilesystemAdapter(Site::getPreference('INDEX_DIRECTORY'));
+        $adapter = new LocalFilesystemAdapter(Site::getPreference('INDEX_DIRECTORY'), lazyRootCreation: true);
 
         if ($path_prefix !== '') {
             $adapter = new PathPrefixedAdapter($adapter, $path_prefix);
