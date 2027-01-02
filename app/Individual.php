@@ -35,6 +35,7 @@ use function array_key_exists;
 use function count;
 use function in_array;
 use function preg_match;
+use function view;
 
 /**
  * A GEDCOM individual (INDI) object.
@@ -317,7 +318,12 @@ class Individual extends GedcomRecord
         }
 
         if ($this->tree->getPreference('USE_SILHOUETTE') === '1') {
-            return '<i class="icon-silhouette icon-silhouette-' . strtolower($this->sex()->value) . ' wt-icon-flip-rtl"></i>';
+            return view('silhouette', [
+                'sex'    => strtolower($this->sex()->value),
+                'class'  => $attributes['class'] ?? '',
+                'width'  => $width,
+                'height' => $height,
+            ]);
         }
 
         return '';

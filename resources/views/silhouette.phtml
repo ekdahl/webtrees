@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * A placeholder for an individual without an image.
+ * The shape comes from the stylesheet, so that themes can change its colour or replace it.
+ *
+ * @var string   $sex    f, m, u or x
+ * @var string   $class  Additional classes
+ * @var int|null $width  Pixels, or null to fill the parent
+ * @var int|null $height Pixels, or null to fill the parent
+ */
+
+$style = $width !== null && $height !== null ? 'width:' . $width . 'px;height:' . $height . 'px' : '';
+
+?>
+<span class="wt-silhouette wt-silhouette-<?= e($sex) ?> wt-icon-flip-rtl <?= e($class) ?>" aria-hidden="true"<?= $style !== '' ? ' style="' . $style . '"' : '' ?>></span>

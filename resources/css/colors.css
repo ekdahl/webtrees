@@ -456,20 +456,6 @@ div.faq_title {
     content: url(colors/images/selected.png);
 }
 
-/* Silhouettes on charts */
-.icon-silhouette-f {
-    content: url(colors/images/silhouette_female_small.png);
-}
-
-.icon-silhouette-m {
-    content: url(colors/images/silhouette_male_small.png);
-}
-
-.icon-silhouette-u,
-.icon-silhouette-x {
-    content: url(colors/images/silhouette_unknown_small.png);
-}
-
 /*
  * Default icons are provided by FontAwesome.
  */

@@ -288,19 +288,6 @@ table {
  * wt-route-individual
  * +---wt-header-wrapper
  */
-.wt-individual-silhouette-f {
-    content: url(images/individual-silhouette-female.png);
-}
-
-.wt-individual-silhouette-m {
-    content: url(images/individual-silhouette-male.png);
-}
-
-.wt-individual-silhouette-u,
-.wt-individual-silhouette-x {
-    content: url(images/individual-silhouette-unknown.png);
-}
-
 /*
  * Chart-boxes are used to build the various charts.
  * Each type of chart will set its own size and hide/show content.
@@ -985,20 +972,6 @@ a > .wt-icon-arrow-up:hover {
 
 .icon-rings {
     content: url(images/rings.png);
-}
-
-/* Silhouettes on charts */
-.icon-silhouette-f {
-    content: url(fab/images/silhouette_female_small.png);
-}
-
-.icon-silhouette-m {
-    content: url(fab/images/silhouette_male_small.png);
-}
-
-.icon-silhouette-u,
-.icon-silhouette-x {
-    content: url(fab/images/silhouette_unknown_small.png);
 }
 
 .menu-language li {

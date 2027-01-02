@@ -506,19 +506,6 @@ table {
  * wt-route-individual
  * +---wt-header-wrapper
  */
-.wt-individual-silhouette-f {
-    content: url(images/individual-silhouette-female.png);
-}
-
-.wt-individual-silhouette-m {
-    content: url(images/individual-silhouette-male.png);
-}
-
-.wt-individual-silhouette-u,
-.wt-individual-silhouette-x {
-    content: url(images/individual-silhouette-unknown.png);
-}
-
 /*
  * Chart-boxes are used to build the various charts.
  * Each type of chart will set its own size and hide/show content.
@@ -1096,20 +1083,6 @@ div.faq_body {
 
 .icon-selected {
     content: url(clouds/images/selected.png);
-}
-
-/* Silhouettes on charts */
-.icon-silhouette-f {
-    content: url(clouds/images/silhouette_female_small.png);
-}
-
-.icon-silhouette-m {
-    content: url(clouds/images/silhouette_male_small.png);
-}
-
-.icon-silhouette-u,
-.icon-silhouette-x {
-    content: url(clouds/images/silhouette_unknown_small.png);
 }
 
 /* Tbl hdrs and Light Text */

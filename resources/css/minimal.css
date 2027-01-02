@@ -241,10 +241,6 @@ table {
  * +---wt-header-wrapper
  */
 
-.wt-individual-silhouette {
-    color: var(--bs-secondary-color);
-}
-
 /*
  * Chart-boxes are used to build the various charts.
  * Each type of chart will set its own size and hide/show content.
@@ -613,20 +609,6 @@ div.faq_body {
 
 .icon-rings {
     content: url(images/rings.png);
-}
-
-/* Silhouettes on charts */
-.icon-silhouette-f {
-    content: url(minimal/images/silhouette_female_small.png);
-}
-
-.icon-silhouette-m {
-    content: url(minimal/images/silhouette_male_small.png);
-}
-
-.icon-silhouette-u,
-.icon-silhouette-x {
-    content: url(minimal/images/silhouette_unknown_small.png);
 }
 
 /* Census assistant */

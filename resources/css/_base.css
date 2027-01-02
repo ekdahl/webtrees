@@ -166,3 +166,32 @@ a:hover, .btn-link:hover, .nav-link:hover {
     animation: spinner-fade-in 0.5s ease-in forwards;
     animation-delay: 1s;
 }
+
+/*
+ * Silhouettes for individuals without an image.
+ * The shape is a mask, so a theme can change the colour with "color".
+ */
+.wt-silhouette {
+    display: inline-block;
+    aspect-ratio: 4 / 5;
+    vertical-align: middle;
+    color: var(--bs-secondary-color);
+    background-color: currentcolor;
+    mask: no-repeat center / contain;
+}
+
+.wt-silhouette-f {
+    mask-image: url(images/individual-silhouette-f.svg);
+}
+
+.wt-silhouette-m {
+    mask-image: url(images/individual-silhouette-m.svg);
+}
+
+.wt-silhouette-u {
+    mask-image: url(images/individual-silhouette-u.svg);
+}
+
+.wt-silhouette-x {
+    mask-image: url(images/individual-silhouette-x.svg);
+}
