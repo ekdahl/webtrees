@@ -2375,10 +2375,15 @@ readonly class StatisticsData
                 I18N::translate('United Kingdom'),
                 'GB',
                 'GBR',
-                'ENG',
-                'NIR',
-                'SCT',
-                'WLS',
+                'ENG', // Chapman, not ISO
+                'NIR', // Chapman, not ISO
+                'SCT', // Chapman, not ISO
+                'WLS', // Chapman, not ISO
+                'GB-CYM',
+                'GB-ENG',
+                'GB-NIR',
+                'GB-SCT',
+                'GB-WLS',
                 I18N::translate('England'),
                 I18N::translate('Northern Ireland'),
                 I18N::translate('Scotland'),
